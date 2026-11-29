@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Інженер БпЛА: Від збирання до місії | УДЛА</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            usfa: {
+              navy: '#0a2540',
+              blue: '#0056b3',
+              sky: '#0284c7',
+              light: '#f0f7ff',
+              accent: '#f59e0b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .animate-pulse-ring {
+      animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    @keyframes spin-prop {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .prop-spin {
+      animation: spin-prop 0.25s linear infinite;
+      transform-origin: center;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      height: 10px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #0056b3;
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900 select-none">
+
+  <!-- ВЕРХНЯ ПАНЕЛЬ НАВІГАЦІЇ -->
+  <header class="sticky top-0 z-30 bg-[#0a2540] text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Стилізована емблема кафедри / УДЛА -->
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0 shadow">
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <circle cx="50" cy="50" r="47" fill="#f0f7ff" stroke="#0056b3" stroke-width="4"/>
+            <path d="M35 72 L50 22 L65 72 L56 72 L50 50 L44 72 Z" fill="#0a2540"/>
+            <path d="M26 68 Q50 42 78 32" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="75,29 85,29 79,36" fill="#0056b3"/>
+            <rect x="38" y="64" width="24" height="7" rx="3" fill="#0056b3"/>
+            <circle cx="32" cy="60" r="4" fill="#0a2540"/>
+            <circle cx="68" cy="60" r="4" fill="#0a2540"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="text-[11px] sm:text-xs text-sky-300 font-semibold tracking-wider uppercase truncate">
+            УДЛА • Кафедра ІТ та АРС
+          </div>
+          <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">
+            Інженер БпЛА: Від збирання до місії
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-reality" onclick="openRealityModal()" class="hidden items-center gap-1.5 bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow transition">
+          <span>🎓</span>
+          <span class="hidden sm:inline">Як це насправді</span>
+          <span class="sm:hidden">У ВНЗ</span>
+        </button>
+        <button onclick="confirmRestart()" title="На початок" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ПРОГРЕС-БАР ЕТАПІВ -->
+    <div id="progress-container" class="hidden bg-[#06182c] px-3 py-2 border-t border-slate-800">
+      <div class="max-w-4xl mx-auto">
+        <div class="flex items-center justify-between text-xs text-slate-300 mb-1.5">
+          <span id="stage-indicator-text" class="font-semibold text-sky-300">Етап 1 з 7</span>
+          <span id="mode-badge" class="px-2 py-0.5 rounded bg-slate-800 text-[11px] font-mono text-amber-300">Повний цикл</span>
+        </div>
+        <div class="grid grid-cols-7 gap-1.5">
+          <div id="prog-1" class="h-1.5 rounded-full bg-slate-700 transition-all"></div>
+          <div id="prog-2" class="h-1.5 rounded-full bg-slate-700 transition-all"></div>
+          <div id="prog-3" class="h-1.5 rounded-full bg-slate-700 transition-all"></div>
+          <div id="prog-4" class="h-1.5 rounded-full bg-slate-700 transition-all"></div>
+          <div id="prog-5" class="h-1.5 rounded-full bg-slate-700 transition-all"></div>
+          <div id="prog-6" class="h-1.5 rounded-full bg-slate-700 transition-all"></div>
+          <div id="prog-7" class="h-1.5 rounded-full bg-slate-700 transition-all"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНИЙ КОНТЕЙНЕР -->
+  <main id="app-content" class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 flex flex-col">
+    <!-- Динамічний вміст рендериться тут -->
+  </main>
+
+  <!-- ПОВІДОМЛЕННЯ / СПОВІЩЕННЯ (ЗАМІСТЬ ALERT) -->
+  <div id="toast-box" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+    <div id="toast-inner" class="bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-start gap-3">
+      <span id="toast-icon" class="text-xl shrink-0">ℹ️</span>
+      <div class="text-sm leading-snug" id="toast-text">Повідомлення</div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНЕ ВІКНО «ЯК ЦЕ НАСПРАВДІ» -->
+  <div id="reality-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-fade-in">
+      <div class="bg-gradient-to-r from-[#0a2540] to-[#0056b3] p-4 sm:p-5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🎓</span>
+          <div>
+            <div class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Лабораторія кафедри ІТ та АРС</div>
+            <h3 id="reality-title" class="text-base sm:text-lg font-bold">Як це відбувається в УДЛА</h3>
+          </div>
+        </div>
+        <button onclick="closeRealityModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <!-- Ілюстрація лабораторії (векторна інфографіка) -->
+        <div id="reality-illustration" class="w-full h-40 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden p-3">
+        </div>
+
+        <p id="reality-desc" class="text-slate-700 text-sm sm:text-base leading-relaxed"></p>
+
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-800 mb-1.5 flex items-center gap-1.5">
+            <span>📚</span> Дисципліни освітньої програми (Бакалавр):
+          </div>
+          <ul id="reality-subjects" class="text-sm text-slate-800 space-y-1 font-medium list-disc list-inside"></ul>
+        </div>
+
+        <button onclick="closeRealityModal()" class="w-full py-3.5 rounded-2xl bg-[#0056b3] hover:bg-blue-700 text-white font-bold text-base shadow-md transition">
+          Зрозуміло, повернутися до завдання
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНЕ ВІКНО ПІДТВЕРДЖЕННЯ ВИХОДУ -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4 text-center">
+      <div class="text-3xl">🔄</div>
+      <h3 class="text-lg font-bold text-slate-900">Повернутися на головний екран?</h3>
+      <p class="text-sm text-slate-600">Поточний прогрес місії буде скинуто, і ви зможете обрати нове замовлення або режим.</p>
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button onclick="closeConfirmModal()" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">Скасувати</button>
+        <button onclick="resetToHome()" class="py-3 rounded-xl bg-rose-600 hover:bg-rose-700 font-semibold text-white">На початок</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ДАНІ ОСВІТНЬОЇ ПРОГРАМИ, СЦЕНАРІЇВ ТА КОМПОНЕНТІВ
+    // =========================================================================
+    const OPP_URL = "https://www.usfa.edu.ua/opp-aviaczijni-robototehnichni-systemy-2026-2027-n-r-bakalavr/";
+
+    const MISSIONS = [
+      {
+        id: "forest_fire",
+        title: "Пошук осередків займання в лісовому масиві",
+        badge: "Екологічний моніторинг",
+        icon: "🌲🔥",
+        client: "Державне лісове господарство",
+        description: "Після спекотного тижня в лісовому масиві зафіксовано задимлення. Потрібно обстежити квадрат 4×4 км тепловізійною та оптичною камерою, виявити приховані осередки тління та передати їхні координати рятувальникам.",
+        windSpeed: 6, // м/с
+        windDir: "Пн-Зх 6 м/с",
+        targetAltMin: 80,
+        targetAltMax: 130,
+        requiredPayload: "thermal",
+        minFlightTime: 18,
+        noFlyZone: { x: 48, y: 38, r: 15, label: "Ліна ЛЕП 330 кВ" },
+        hotspots: [
+          { id: 1, x: 26, y: 30, label: "Тління торфовища (T=185°C)", foundByUser: false },
+          { id: 2, x: 74, y: 66, label: "Низова пожежа біля просіки (T=310°C)", foundByUser: false },
+          { id: 3, x: 68, y: 24, label: "Незагашене багаття (T=140°C)", foundByUser: false }
+        ],
+        falsePositive: { x: 35, y: 72, label: "Нагрітий сонцем вапняковий кар'єр (T=48°C)" }
+      },
+      {
+        id: "powerline_inspect",
+        title: "Обстеження високовольтної лінії та підстанції",
+        badge: "Інфраструктура",
+        icon: "⚡🛰️",
+        client: "Енергорозподільча компанія",
+        description: "Після буревію необхідно оглянути магістральну лінію електропередач у важкодоступній місцевості. Завдання: виявити пошкодження ізоляторів та перегрів контактів без вимкнення мережі.",
+        windSpeed: 8,
+        windDir: "Зх 8 м/с",
+        targetAltMin: 50,
+        targetAltMax: 90,
+        requiredPayload: "zoom",
+        minFlightTime: 20,
+        noFlyZone: { x: 52, y: 52, r: 16, label: "Метеощогла 150 м" },
+        hotspots: [
+          { id: 1, x: 24, y: 62, label: "Тріщина опорного ізолятора", foundByUser: false },
+          { id: 2, x: 78, y: 34, label: "Нахил опори №14 після шквалу", foundByUser: false },
+          { id: 3, x: 64, y: 76, label: "Перегрів контактної муфти", foundByUser: false }
+        ],
+        falsePositive: { x: 30, y: 25, label: "Гніздо лелеки на безпечній траверсі" }
+      },
+      {
+        id: "agro_delivery",
+        title: "Моніторинг посівів та доставка біозахисту",
+        badge: "Точне землеробство",
+        icon: "🌾🚁",
+        client: "Агрохолдинг «Поділля-Агро»",
+        description: "На великому полі кукурудзи виявлено ознаки шкідників. Необхідно провести мультиспектральне сканування ділянки та точково внести капсули з ентомофагами (корисними комахами).",
+        windSpeed: 4,
+        windDir: "Пд 4 м/с",
+        targetAltMin: 40,
+        targetAltMax: 80,
+        requiredPayload: "multi",
+        minFlightTime: 16,
+        noFlyZone: { x: 45, y: 42, r: 14, label: "Пасіка (санітарна зона)" },
+        hotspots: [
+          { id: 1, x: 28, y: 35, label: "Осередок стеблового метелика (Ділянка А)", foundByUser: false },
+          { id: 2, x: 72, y: 58, label: "Дефіцит вологи та азоту (Ділянка Б)", foundByUser: false },
+          { id: 3, x: 62, y: 26, label: "Ураження шкідниками біля лісосмуги", foundByUser: false }
+        ],
+        falsePositive: { x: 38, y: 74, label: "Зміна кольору ґрунту після дощу" }
+      }
+    ];
+
+    const DRONE_PARTS = {
+      frame: [
+        { id: "f_light", name: "Карбонова рама 350 мм", weight: 320, maxProp: 8, desc: "Легка і маневрена, підходить для швидкого огляду" },
+        { id: "f_pro", name: "Промислова рама 550 мм", weight: 680, maxProp: 12, desc: "Міцна складна рама для тривалих моніторингових місій" },
+        { id: "f_heavy", name: "Гекса-рама 700 мм", weight: 1150, maxProp: 15, desc: "Посилена платформа для важкого корисного навантаження" }
+      ],
+      motors: [
+        { id: "m_small", name: "Двигуни 2212 (920 KV) ×4", weight: 240, thrust: 2600, powerDraw: 14, desc: "Економічні двигуни для легких коптерів" },
+        { id: "m_med", name: "Двигуни 3508 (580 KV) ×4", weight: 420, thrust: 5200, powerDraw: 22, desc: "Оптимальний баланс тяги та енергоефективності" },
+        { id: "m_heavy", name: "Двигуни 4114 (400 KV) ×6", weight: 880, thrust: 9600, powerDraw: 38, desc: "Висока тяга для роботи у сильний вітер" }
+      ],
+      battery: [
+        { id: "b_small", name: "LiPo 4S 3300 мА·год", weight: 360, capacityWh: 49, desc: "Компактна батарея для коротких польотів" },
+        { id: "b_med", name: "Li-Ion 6S 8000 мА·год", weight: 820, capacityWh: 177, desc: "Висока енергоємність для тривалих місій" },
+        { id: "b_large", name: "LiPo 6S 16000 мА·год", weight: 1750, capacityWh: 355, desc: "Максимальний запас енергії, але велика власна вага" }
+      ],
+      avionics: [
+        { id: "a_basic", name: "Базовий FC + стандартний GPS", weight: 90, stabilityBonus: 0, gnssAccuracy: "2.5 м", desc: "Стандартний автопілот для навчальних польотів" },
+        { id: "a_rtk", name: "Промисловий FC + RTK GNSS", weight: 160, stabilityBonus: 15, gnssAccuracy: "0.02 м", desc: "Високоточна навігація, захист від завад та резервування" }
+      ],
+      payload: [
+        { id: "thermal", name: "Тепловізійна + RGB камера", weight: 380, type: "thermal", desc: "Виявляє приховані джерела тепла крізь дим і крони" },
+        { id: "zoom", name: "30× оптичний зум-підвіс", weight: 460, type: "zoom", desc: "Детальний огляд дрібних елементів з безпечної відстані" },
+        { id: "multi", name: "Мультиспектральний сканер + дозатор", weight: 520, type: "multi", desc: "Аналіз стану рослин та точкове внесення біозахисту" }
+      ]
+    };
+
+    const REALITY_INFO = {
+      1: {
+        title: "Проєктування та конструювання БпЛА",
+        desc: "У лабораторіях кафедри студенти розраховують аеродинаміку, тягоозброєність та міцність конструкцій у CAD-системах, друкують деталі на 3D-принтерах і збирають власні безпілотні комплекси з нуля.",
+        subjects: [
+          "Технології проєктування та виробництва АРС",
+          "Технічна механіка",
+          "Літальні апарати та основи теорії польоту"
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full h-full">
+          <rect x="10" y="10" width="300" height="110" rx="12" fill="#e0f2fe"/>
+          <g stroke="#0284c7" stroke-width="1" opacity="0.35">
+            <line x1="10" y1="35" x2="310" y2="35"/><line x1="10" y1="65" x2="310" y2="65"/><line x1="10" y1="95" x2="310" y2="95"/>
+            <line x1="60" y1="10" x2="60" y2="120"/><line x1="160" y1="10" x2="160" y2="120"/><line x1="260" y1="10" x2="260" y2="120"/>
+          </g>
+          <rect x="125" y="48" width="70" height="34" rx="8" fill="#0a2540"/>
+          <line x1="85" y1="30" x2="130" y2="52" stroke="#0056b3" stroke-width="6" stroke-linecap="round"/>
+          <line x1="235" y1="30" x2="190" y2="52" stroke="#0056b3" stroke-width="6" stroke-linecap="round"/>
+          <line x1="85" y1="100" x2="130" y2="78" stroke="#0056b3" stroke-width="6" stroke-linecap="round"/>
+          <line x1="235" y1="100" x2="190" y2="78" stroke="#0056b3" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="85" cy="30" rx="28" ry="5" fill="#0284c7" opacity="0.7"/>
+          <ellipse cx="235" cy="30" rx="28" ry="5" fill="#0284c7" opacity="0.7"/>
+          <ellipse cx="85" cy="100" rx="28" ry="5" fill="#0284c7" opacity="0.7"/>
+          <ellipse cx="235" cy="100" rx="28" ry="5" fill="#0284c7" opacity="0.7"/>
+          <text x="160" y="69" fill="#38bdf8" font-size="10" font-family="monospace" text-anchor="middle">CAD / ТЯГА 2.4:1</text>
+        </svg>`
+      },
+      2: {
+        title: "Електроніка, сенсори та автопілоти",
+        desc: "Студенти вивчають мікроконтролери, інерціальні вимірювальні блоки (IMU), магнітометри, барометри та налаштовують ПІД-регулятори стабілізації на випробувальних стендах кафедри.",
+        subjects: [
+          "Основи електротехніки та електроніки",
+          "Робототехнічні системи",
+          "Метрологія, стандартизація та сертифікація"
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full h-full">
+          <rect x="10" y="10" width="300" height="110" rx="12" fill="#0f172a"/>
+          <path d="M25 85 Q60 20 95 75 T165 65 T235 65 T295 65" fill="none" stroke="#22c55e" stroke-width="3"/>
+          <line x1="25" y1="65" x2="295" y2="65" stroke="#38bdf8" stroke-dasharray="4 4" stroke-width="1.5"/>
+          <text x="30" y="30" fill="#94a3b8" font-size="11" font-family="monospace">PID СТАБІЛІЗАЦІЯ: OK</text>
+          <circle cx="235" cy="65" r="5" fill="#22c55e"/>
+        </svg>`
+      },
+      3: {
+        title: "Аеронавігація та планування польотів",
+        desc: "УДЛА має багаторічні традиції підготовки авіаційних фахівців. Студенти працюють у професійних планувальниках місій, вивчають повітряне право України, метеорологію та правила безпечного використання повітряного простору.",
+        subjects: [
+          "Планування та контроль за виконанням польотів",
+          "Навігація; Основи аеронавігації та авіаційної картографії",
+          "Основи права та авіаційного законодавства"
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full h-full">
+          <rect x="10" y="10" width="300" height="110" rx="12" fill="#ecfdf5"/>
+          <circle cx="165" cy="65" r="26" fill="#fecaca" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="165" y="68" fill="#b91c1c" font-size="9" font-weight="bold" text-anchor="middle">NO-FLY</text>
+          <polyline points="40,95 95,30 225,30 275,95" fill="none" stroke="#0056b3" stroke-width="3"/>
+          <circle cx="40" cy="95" r="6" fill="#16a34a"/>
+          <circle cx="95" cy="30" r="5" fill="#0056b3"/>
+          <circle cx="225" cy="30" r="5" fill="#0056b3"/>
+          <circle cx="275" cy="95" r="6" fill="#0056b3"/>
+        </svg>`
+      },
+      4: {
+        title: "Програмування автономних алгоритмів",
+        desc: "Сучасний БпЛА — це літаючий робот. На кафедрі студенти програмують алгоритми автономного польоту, комп'ютерного зору та поведінки при позаштатних ситуаціях на Python, C++ та ROS.",
+        subjects: [
+          "Програмування робототехнічних систем",
+          "Інформаційні системи та технології"
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full h-full">
+          <rect x="10" y="10" width="300" height="110" rx="12" fill="#1e293b"/>
+          <rect x="28" y="25" width="120" height="32" rx="8" fill="#0284c7"/>
+          <text x="88" y="45" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">IF battery &lt; 20%</text>
+          <path d="M148 41 L178 41" stroke="#fbbf24" stroke-width="3" marker-end="url(#arrow)"/>
+          <rect x="178" y="25" width="114" height="32" rx="8" fill="#f59e0b"/>
+          <text x="235" y="45" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">RETURN_TO_HOME()</text>
+          <rect x="28" y="72" width="264" height="30" rx="8" fill="#334155"/>
+          <text x="160" y="91" fill="#38bdf8" font-size="11" font-family="monospace" text-anchor="middle">autonomy_engine.status = ACTIVE</text>
+        </svg>`
+      },
+      5: {
+        title: "Льотна практика та наземні станції",
+        desc: "Студенти відпрацьовують керування БпЛА спочатку на професійних комп'ютерних тренажерах, а потім — на навчальному полігоні академії, опановуючи роботу з телеметрією та діями в особливих випадках у польоті.",
+        subjects: [
+          "Керування безпілотними літальними апаратами",
+          "Метеорологія",
+          "Управління безпекою польотів; Людський фактор"
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full h-full">
+          <rect x="10" y="10" width="300" height="110" rx="12" fill="#0a2540"/>
+          <circle cx="90" cy="65" r="38" fill="#0284c7"/>
+          <path d="M52 65 A38 38 0 0 0 128 65 Z" fill="#78350f"/>
+          <line x1="52" y1="65" x2="128" y2="65" stroke="#fff" stroke-width="2"/>
+          <rect x="155" y="28" width="135" height="74" rx="8" fill="#1e293b" stroke="#334155"/>
+          <text x="168" y="50" fill="#22c55e" font-size="11" font-family="monospace">ALT: 105 m</text>
+          <text x="168" y="70" fill="#38bdf8" font-size="11" font-family="monospace">SPD: 12 m/s</text>
+          <text x="168" y="90" fill="#fbbf24" font-size="11" font-family="monospace">BAT: 78% OK</text>
+        </svg>`
+      },
+      6: {
+        title: "ГІС, фотограмметрія та аналіз даних",
+        desc: "Отримані з борту знімки перетворюються на ортофотоплани, 3D-моделі місцевості та теплові карти в геоінформаційних системах (ГІС). Студенти вчаться поєднувати дані сенсорів із нейромережами розпізнавання об'єктів.",
+        subjects: [
+          "Геоінформаційні системи",
+          "Організація баз даних і знань",
+          "Технології застосування АРС"
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full h-full">
+          <rect x="10" y="10" width="300" height="110" rx="12" fill="#1e1b4b"/>
+          <polygon points="90,35 160,20 230,35 160,50" fill="#38bdf8" opacity="0.8"/>
+          <polygon points="90,60 160,45 230,60 160,75" fill="#22c55e" opacity="0.8"/>
+          <polygon points="90,85 160,70 230,85 160,100" fill="#f59e0b" opacity="0.9"/>
+          <text x="160" y="114" fill="#e2e8f0" font-size="10" font-family="monospace" text-anchor="middle">ШАРИ ГІС + AI ДЕТЕКЦІЯ</text>
+        </svg>`
+      },
+      7: {
+        title: "Випускник ОП «Авіаційні робототехнічні системи»",
+        desc: "Випускники отримують диплом бакалавра інженерії програмного забезпечення / авіаційної робототехніки та працюють інженерами-розробниками БпЛА, операторами моніторингових комплексів, ГІС-аналітиками та програмістами автономних систем.",
+        subjects: [
+          "Комплексна інженерна підготовка в Українській державній льотній академії (м. Кропивницький)"
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full h-full">
+          <rect x="10" y="10" width="300" height="110" rx="12" fill="#f0f7ff"/>
+          <circle cx="160" cy="65" r="42" fill="#0056b3"/>
+          <path d="M142 65 L155 78 L182 50" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      }
+    };
+
+    // =========================================================================
+    // СТАН ТРЕНАЖЕРА
+    // =========================================================================
+    const state = {
+      mode: "full", // "full" (10-15 хв) або "kiosk" (3-5 хв для стенду)
+      stage: 0,     // 0: Старт, 1..6: Етапи, 7: Звіт і сертифікат
+      mission: MISSIONS[0],
+      // Етап 1: Конструктор
+      build: {
+        frame: "f_pro",
+        motors: "m_med",
+        battery: "b_med",
+        avionics: "a_rtk",
+        payload: "thermal"
+      },
+      // Етап 2: Налаштування
+      setup: {
+        compassCalibrated: false,
+        accelCalibrated: false,
+        pidGain: 50, // оптимально 60..80
+        checklist: [false, false, false]
+      },
+      // Етап 3: Планування
+      plan: {
+        waypoints: [], // масив {x, y} у %
+        altitude: 100,
+        speed: 12
+      },
+      // Етап 4: Автономія
+      autonomy: {
+        lowBatAction: "rth",      // rth | land | hover
+        targetAction: "hover_photo", // hover_photo | ignore | rth
+        windAction: "stabilize"   // stabilize | land | max_speed
+      },
+      // Етап 5: Політ
+      flight: {
+        running: false,
+        completed: false,
+        progress: 0,
+        batteryLeft: 100,
+        eventTriggered: false,
+        eventResolved: false,
+        eventType: "gust",
+        eventChoiceCorrect: true,
+        timerId: null
+      },
+      // Етап 6: Обробка даних
+      analysis: {
+        selectedHotspots: [],
+        falseSelected: false,
+        aiCompared: false
+      },
+      // Бали за 4 напрямками (макс 100 на кожен)
+      scores: {
+        constructor: 0,
+        pilot: 0,
+        programmer: 0,
+        analyst: 0
+      }
+    };
+
+    // =========================================================================
+    // ДОПОМІЖНІ ФУНКЦІЇ UI
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(text, icon = "ℹ️", type = "info") {
+      const box = document.getElementById("toast-box");
+      const inner = document.getElementById("toast-inner");
+      document.getElementById("toast-text").innerHTML = text;
+      document.getElementById("toast-icon").textContent = icon;
+
+      inner.className = "px-4 py-3.5 rounded-2xl shadow-2xl border flex items-start gap-3 text-white ";
+      if (type === "error") inner.className += "bg-rose-950 border-rose-700";
+      else if (type === "success") inner.className += "bg-emerald-950 border-emerald-700";
+      else if (type === "warn") inner.className += "bg-amber-950 border-amber-700";
+      else inner.className += "bg-slate-900 border-slate-700";
+
+      box.classList.remove("opacity-0", "translate-y-4");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add("opacity-0", "translate-y-4");
+      }, 4200);
+    }
+
+    function openRealityModal() {
+      const info = REALITY_INFO[state.stage] || REALITY_INFO[1];
+      document.getElementById("reality-title").textContent = info.title;
+      document.getElementById("reality-desc").textContent = info.desc;
+      document.getElementById("reality-illustration").innerHTML = info.svg;
+      const list = document.getElementById("reality-subjects");
+      list.innerHTML = info.subjects.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("reality-modal").classList.remove("hidden");
+    }
+
+    function closeRealityModal() {
+      document.getElementById("reality-modal").classList.add("hidden");
+    }
+
+    function confirmRestart() {
+      if (state.stage === 0) return;
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+    }
+
+    function resetToHome() {
+      closeConfirmModal();
+      if (state.flight.timerId) clearInterval(state.flight.timerId);
+      state.stage = 0;
+      render();
+    }
+
+    function updateHeader() {
+      const progContainer = document.getElementById("progress-container");
+      const btnReality = document.getElementById("btn-reality");
+      if (state.stage === 0) {
+        progContainer.classList.add("hidden");
+        btnReality.classList.add("hidden");
+        btnReality.classList.remove("flex");
+      } else {
+        progContainer.classList.remove("hidden");
+        btnReality.classList.remove("hidden");
+        btnReality.classList.add("flex");
+        document.getElementById("stage-indicator-text").textContent = `Етап ${state.stage} з 7`;
+        document.getElementById("mode-badge").textContent = state.mode === "kiosk" ? "⚡ Стенд (3-5 хв)" : "🎯 Повний (10-15 хв)";
+        for (let i = 1; i <= 7; i++) {
+          const el = document.getElementById(`prog-${i}`);
+          if (i < state.stage) el.className = "h-1.5 rounded-full bg-emerald-400 transition-all";
+          else if (i === state.stage) el.className = "h-1.5 rounded-full bg-amber-400 transition-all";
+          else el.className = "h-1.5 rounded-full bg-slate-700 transition-all";
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // РОЗРАХУНКИ ФІЗИКИ БпЛА (ЕТАП 1)
+    // =========================================================================
+    function calcDronePhysics() {
+      const f = DRONE_PARTS.frame.find(x => x.id === state.build.frame);
+      const m = DRONE_PARTS.motors.find(x => x.id === state.build.motors);
+      const b = DRONE_PARTS.battery.find(x => x.id === state.build.battery);
+      const a = DRONE_PARTS.avionics.find(x => x.id === state.build.avionics);
+      const p = DRONE_PARTS.payload.find(x => x.id === state.build.payload);
+
+      const totalWeight = f.weight + m.weight + b.weight + a.weight + p.weight; // грами
+      const maxThrust = m.thrust; // грами
+      const thrustToWeight = +(maxThrust / totalWeight).toFixed(2);
+
+      // Спрощена енергетична модель польоту
+      const hoverThrottleRatio = totalWeight / maxThrust;
+      const avgPowerWatt = (m.powerDraw * 10) * Math.pow(hoverThrottleRatio * 2.1, 1.35) + 18;
+      const flightTimeMin = Math.max(2, Math.round((b.capacityWh / avgPowerWatt) * 60));
+
+      const canTakeoff = thrustToWeight >= 1.65;
+      const payloadMatches = p.type === state.mission.requiredPayload;
+
+      return {
+        f, m, b, a, p,
+        totalWeight,
+        maxThrust,
+        thrustToWeight,
+        flightTimeMin,
+        canTakeoff,
+        payloadMatches
+      };
+    }
+
+    // =========================================================================
+    // ЗАПУСК МІСІЇ ЗІ СТАРТОВОГО ЕКРАНА
+    // =========================================================================
+    function startMission(missionIndex, mode) {
+      state.mode = mode;
+      state.mission = JSON.parse(JSON.stringify(MISSIONS[missionIndex]));
+
+      // Скидання параметрів
+      state.build = {
+        frame: "f_pro",
+        motors: "m_med",
+        battery: "b_med",
+        avionics: "a_rtk",
+        payload: state.mission.requiredPayload
+      };
+
+      // Якщо режим стенда (3-5 хв), попередньо допомагаємо з базовими кроками
+      if (mode === "kiosk") {
+        state.setup = {
+          compassCalibrated: true,
+          accelCalibrated: false,
+          pidGain: 65,
+          checklist: [true, true, false]
+        };
+        state.plan = {
+          waypoints: [{ x: 24, y: 32 }, { x: 74, y: 28 }],
+          altitude: Math.round((state.mission.targetAltMin + state.mission.targetAltMax) / 2),
+          speed: 12
+        };
+      } else {
+        state.setup = {
+          compassCalibrated: false,
+          accelCalibrated: false,
+          pidGain: 45,
+          checklist: [false, false, false]
+        };
+        state.plan = {
+          waypoints: [],
+          altitude: 100,
+          speed: 12
+        };
+      }
+
+      state.autonomy = {
+        lowBatAction: "rth",
+        targetAction: "hover_photo",
+        windAction: "stabilize"
+      };
+      state.flight = {
+        running: false,
+        completed: false,
+        progress: 0,
+        batteryLeft: 100,
+        eventTriggered: false,
+        eventResolved: false,
+        eventType: "gust",
+        eventChoiceCorrect: true,
+        timerId: null
+      };
+      state.analysis = {
+        selectedHotspots: [],
+        falseSelected: false,
+        aiCompared: false
+      };
+      state.scores = { constructor: 0, pilot: 0, programmer: 0, analyst: 0 };
+
+      state.stage = 1;
+      render();
+    }
+
+    // =========================================================================
+    // РЕНДЕР ЕКРАНІВ
+    // =========================================================================
+    function render() {
+      updateHeader();
+      const app = document.getElementById("app-content");
+
+      switch (state.stage) {
+        case 0: app.innerHTML = renderStartScreen(); break;
+        case 1: app.innerHTML = renderStage1(); break;
+        case 2: app.innerHTML = renderStage2(); initPidCanvas(); break;
+        case 3: app.innerHTML = renderStage3(); break;
+        case 4: app.innerHTML = renderStage4(); break;
+        case 5: app.innerHTML = renderStage5(); break;
+        case 6: app.innerHTML = renderStage6(); break;
+        case 7: app.innerHTML = renderStage7(); break;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // ЕКРАН 0: ПРИВІТАННЯ ТА ВИБІР СЦЕНАРІЮ
+    // -------------------------------------------------------------------------
+    function renderStartScreen() {
+      return `
+        <div class="space-y-5 pb-6">
+          <!-- Блок брендування УДЛА -->
+          <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200 relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-center gap-5">
+              <!-- Офіційний візуальний знак ОП АРС -->
+              <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-full bg-gradient-to-b from-sky-50 to-white p-1.5 border-2 border-[#0056b3] shadow-md flex items-center justify-center">
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                  <circle cx="60" cy="60" r="56" fill="none" stroke="#0056b3" stroke-width="3"/>
+                  <path d="M42 86 L60 22 L78 86 L67 86 L60 58 L53 86 Z" fill="#0a2540"/>
+                  <path d="M28 82 Q60 48 96 34" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+                  <polygon points="92,30 105,31 97,40" fill="#0056b3"/>
+                  <!-- Квадрокоптер в центрі -->
+                  <rect x="44" y="72" width="32" height="10" rx="4" fill="#0056b3"/>
+                  <circle cx="60" cy="77" r="4" fill="#38bdf8"/>
+                  <line x1="34" y1="66" x2="46" y2="74" stroke="#0a2540" stroke-width="3"/>
+                  <line x1="86" y1="66" x2="74" y2="74" stroke="#0a2540" stroke-width="3"/>
+                  <ellipse cx="34" cy="65" rx="11" ry="2.5" fill="#0284c7"/>
+                  <ellipse cx="86" cy="65" rx="11" ry="2.5" fill="#0284c7"/>
+                </svg>
+              </div>
+
+              <div class="text-center sm:text-left space-y-2">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-[#0056b3] text-xs font-bold uppercase tracking-wide">
+                  Українська державна льотна академія
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">
+                  Освітньо-професійна програма <span class="text-[#0056b3]">«Авіаційні робототехнічні системи»</span>
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Спробуй себе у ролі інженера безпілотних систем: збери БпЛА, налаштуй автопілот, сплануй маршрут та виконай реальне цивільне завдання!
+                </p>
+              </div>
+            </div>
+
+            <!-- 4 ключові напрями кафедри з логотипу -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5 pt-5 border-t border-slate-100">
+              <div class="bg-slate-50 rounded-2xl p-2.5 text-center border border-slate-200/70">
+                <div class="text-lg">💻</div>
+                <div class="text-[11px] font-bold text-slate-800 leading-tight mt-1">Інформаційні технології</div>
+              </div>
+              <div class="bg-slate-50 rounded-2xl p-2.5 text-center border border-slate-200/70">
+                <div class="text-lg">🗺️</div>
+                <div class="text-[11px] font-bold text-slate-800 leading-tight mt-1">Геоінформаційні системи</div>
+              </div>
+              <div class="bg-slate-50 rounded-2xl p-2.5 text-center border border-slate-200/70">
+                <div class="text-lg">🚁</div>
+                <div class="text-[11px] font-bold text-slate-800 leading-tight mt-1">Авіаційні робототехнічні системи</div>
+              </div>
+              <div class="bg-slate-50 rounded-2xl p-2.5 text-center border border-slate-200/70">
+                <div class="text-lg">📍</div>
+                <div class="text-[11px] font-bold text-slate-800 leading-tight mt-1">Цифрове картографування</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ВИБІР РЕЖИМУ ТА ЗАМОВЛЕННЯ -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Оберіть цивільне замовлення для лабораторії:</h3>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3.5">
+              ${MISSIONS.map((m, idx) => `
+                <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 hover:border-[#0056b3] transition">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-2xl shrink-0">
+                        ${m.icon}
+                      </div>
+                      <div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-1">
+                          ${m.badge} • Вітер ${m.windDir}
+                        </span>
+                        <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${m.title}</h4>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">${m.description}</p>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+                    <button onclick="startMission(${idx}, 'full')" class="w-full py-3 px-4 rounded-2xl bg-[#0056b3] hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow transition">
+                      <span>🚀 Повне проходження</span>
+                      <span class="text-xs font-normal text-sky-200">(10–15 хв)</span>
+                    </button>
+                    <button onclick="startMission(${idx}, 'kiosk')" class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-800 font-bold text-sm flex items-center justify-center gap-2 border border-slate-300 transition">
+                      <span>⚡ Режим стенду</span>
+                      <span class="text-xs font-normal text-slate-500">(3–5 хв)</span>
+                    </button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // ЕТАП 1: КОНСТРУКТОР БпЛА
+    // -------------------------------------------------------------------------
+    function renderStage1() {
+      const phys = calcDronePhysics();
+      const flightOk = phys.flightTimeMin >= state.mission.minFlightTime;
+
+      return `
+        <div class="space-y-4 pb-8">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#0056b3]">Етап 1 • Проєктування АРС</span>
+              <span class="text-xs bg-slate-100 px-2.5 py-1 rounded-full font-medium text-slate-600">Місія: ${state.mission.badge}</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Конструктор БпЛА</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Підберіть комплектуючі так, щоб <b>тяга перевищувала масу мінімум у 1.65 раза</b>, а часу польоту вистачило на місію (потрібно від <b>${state.mission.minFlightTime} хв</b>).
+            </p>
+          </div>
+
+          <!-- ЖИВА ТЕЛЕМЕТРІЯ РОЗРАХУНКІВ -->
+          <div class="sticky top-[88px] z-20 bg-[#0a2540] text-white rounded-3xl p-4 shadow-lg border border-slate-700">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-slate-900/80 rounded-2xl p-2.5">
+                <div class="text-[11px] text-slate-400">Злітна маса</div>
+                <div class="text-base sm:text-lg font-mono font-bold text-white">${phys.totalWeight} г</div>
+              </div>
+              <div class="bg-slate-900/80 rounded-2xl p-2.5">
+                <div class="text-[11px] text-slate-400">Тягоозброєність</div>
+                <div class="text-base sm:text-lg font-mono font-bold ${phys.canTakeoff ? 'text-emerald-400' : 'text-rose-400'}">
+                  ${phys.thrustToWeight} : 1
+                </div>
+              </div>
+              <div class="bg-slate-900/80 rounded-2xl p-2.5">
+                <div class="text-[11px] text-slate-400">Час польоту</div>
+                <div class="text-base sm:text-lg font-mono font-bold ${flightOk ? 'text-sky-300' : 'text-amber-400'}">
+                  ~${phys.flightTimeMin} хв
+                </div>
+              </div>
+            </div>
+
+            <!-- Статус-підказка -->
+            <div class="mt-3 text-xs sm:text-sm px-3 py-2 rounded-xl ${phys.canTakeoff && phys.payloadMatches ? 'bg-emerald-950/90 text-emerald-200 border border-emerald-700' : 'bg-amber-950/90 text-amber-200 border border-amber-700'}">
+              ${!phys.canTakeoff
+                ? `⚠️ <b>Перевантаження!</b> Тяга двигунів (${phys.maxThrust} г) замала для ваги ${phys.totalWeight} г. Встановіть потужніші двигуни або легшу батарею.`
+                : !phys.payloadMatches
+                  ? `⚠️ <b>Невідповідний сенсор!</b> Для місії «${state.mission.badge}» потрібне інше корисне навантаження.`
+                  : !flightOk
+                    ? `⚠️ <b>Малий запас ходу:</b> бажано мати щонайменше ${state.mission.minFlightTime} хв польоту (збільште ємність акумулятора).`
+                    : `✅ <b>Конфігурація збалансована!</b> Апарат готовий до складання та налаштування.`}
+            </div>
+          </div>
+
+          <!-- СЕКЦІЇ ВИБОРУ ДЕТАЛЕЙ -->
+          ${renderPartSelector("1. Рама (несуча конструкція)", "frame", DRONE_PARTS.frame, p => `${p.weight} г • до ${p.maxProp}"`)}
+          ${renderPartSelector("2. Силова установка (двигуни)", "motors", DRONE_PARTS.motors, p => `Тяга ${p.thrust} г • ${p.weight} г`)}
+          ${renderPartSelector("3. Акумуляторна батарея", "battery", DRONE_PARTS.battery, p => `${p.capacityWh} Вт·год • ${p.weight} г`)}
+          ${renderPartSelector("4. Польотний контролер і навігація", "avionics", DRONE_PARTS.avionics, p => `Точність ${p.gnssAccuracy}`)}
+          ${renderPartSelector("5. Корисне навантаження (сенсор місії)", "payload", DRONE_PARTS.payload, p => `${p.weight} г`)}
+
+          <button onclick="completeStage1()" class="w-full py-4 rounded-2xl bg-[#0056b3] hover:bg-blue-700 active:scale-[0.99] text-white font-extrabold text-base sm:text-lg shadow-lg transition">
+            Зібрати БпЛА та перейти до налаштування →
+          </button>
+        </div>
+      `;
+    }
+
+    function renderPartSelector(title, category, items, badgeFn) {
+      return `
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-800">${title}</h3>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${items.map(item => {
+              const selected = state.build[category] === item.id;
+              return `
+                <button onclick="selectPart('${category}', '${item.id}')" class="text-left p-3.5 rounded-2xl border-2 transition flex items-start justify-between gap-3 ${selected ? 'border-[#0056b3] bg-sky-50/70' : 'border-slate-200 hover:border-slate-300 bg-white'}">
+                  <div class="space-y-1">
+                    <div class="font-bold text-sm sm:text-base text-slate-900 flex items-center gap-2">
+                      <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${selected ? 'border-[#0056b3]' : 'border-slate-400'}">
+                        ${selected ? '<span class="w-2 h-2 rounded-full bg-[#0056b3]"></span>' : ''}
+                      </span>
+                      <span>${item.name}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 pl-6">${item.desc}</p>
+                  </div>
+                  <span class="shrink-0 text-xs font-mono font-bold px-2.5 py-1 rounded-xl ${selected ? 'bg-[#0056b3] text-white' : 'bg-slate-100 text-slate-700'}">
+                    ${badgeFn(item)}
+                  </span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectPart(category, id) {
+      state.build[category] = id;
+      render();
+    }
+
+    function completeStage1() {
+      const phys = calcDronePhysics();
+      if (!phys.canTakeoff) {
+        showToast("Дрон перевантажений і не зможе відірватися від землі! Збільшіть тягу двигунів або зменшіть вагу.", "🚫", "error");
+        return;
+      }
+      if (!phys.payloadMatches) {
+        showToast("Ви обрали камеру, яка не підходить для виконання умов замовника. Оберіть потрібний сенсор у п. 5.", "📷", "warn");
+        return;
+      }
+
+      let pts = 75;
+      if (phys.flightTimeMin >= state.mission.minFlightTime) pts += 15;
+      if (state.build.avionics === "a_rtk") pts += 10;
+      state.scores.constructor = Math.min(100, pts);
+
+      showToast("БпЛА успішно зібрано! Переходимо до калібрування сенсорів.", "✅", "success");
+      state.stage = 2;
+      render();
+    }
+
+    // -------------------------------------------------------------------------
+    // ЕТАП 2: НАЛАШТУВАННЯ І ПЕРЕДПОЛЬОТНА ПЕРЕВІРКА
+    // -------------------------------------------------------------------------
+    function renderStage2() {
+      const pid = state.setup.pidGain;
+      let pidStatus = "";
+      let pidColor = "";
+      if (pid < 55) {
+        pidStatus = "Млява реакція: дрон повільно вирівнюється при поривах вітру.";
+        pidColor = "text-amber-600";
+      } else if (pid > 82) {
+        pidStatus = "Перекомпенсація (автоколивання): дрон тремтить і перегріває двигуни!";
+        pidColor = "text-rose-600";
+      } else {
+        pidStatus = "Оптимальна стабілізація: швидке та плавне утримання горизонту.";
+        pidColor = "text-emerald-600";
+      }
+
+      const checks = [
+        "Надійність кріплення повітряних гвинтів та напрямок їх обертання",
+        "Напруга акумуляторної батареї (100% заряду) та фіксація роз'єму",
+        "Наявність супутників GNSS (18 супутників, 3D-Fix)"
+      ];
+
+      return `
+        <div class="space-y-4 pb-8">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0056b3]">Етап 2 • Електроніка та автопілот</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Налаштування та передпольотна перевірка</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Відкалібруйте навігаційні сенсори, налаштуйте коефіцієнт стабілізації (ПІД-регулятор) та виконайте обов'язковий чек-лист інженера.
+            </p>
+          </div>
+
+          <!-- 1. КАЛІБРУВАННЯ СЕНСОРІВ -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3">
+            <h3 class="text-base font-extrabold text-slate-900">1. Калібрування датчиків орієнтації</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="calibrateSensor('compass')" class="p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${state.setup.compassCalibrated ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 hover:border-[#0056b3]'}">
+                <div>
+                  <div class="font-bold text-slate-900">🧭 Магнітометр (Компас)</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Визначення курсу відносно магнітного поля</div>
+                </div>
+                <span class="text-sm font-bold px-3 py-1.5 rounded-xl ${state.setup.compassCalibrated ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">
+                  ${state.setup.compassCalibrated ? 'Готово ✓' : 'Калібрувати'}
+                </span>
+              </button>
+
+              <button onclick="calibrateSensor('accel')" class="p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${state.setup.accelCalibrated ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 hover:border-[#0056b3]'}">
+                <div>
+                  <div class="font-bold text-slate-900">📐 Акселерометр / Гіроскоп</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Визначення точного рівня горизонту (IMU)</div>
+                </div>
+                <span class="text-sm font-bold px-3 py-1.5 rounded-xl ${state.setup.accelCalibrated ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">
+                  ${state.setup.accelCalibrated ? 'Готово ✓' : 'Калібрувати'}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. НАЛАШТУВАННЯ СТАБІЛІЗАЦІЇ (ПІД) -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-extrabold text-slate-900">2. Налаштування стабілізації (ПІД-регулятор)</h3>
+              <span class="font-mono font-bold text-sm px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">P-Gain: ${pid}%</span>
+            </div>
+
+            <div class="w-full h-32 rounded-2xl bg-slate-900 p-2 relative overflow-hidden">
+              <canvas id="pid-canvas" class="w-full h-full block"></canvas>
+              <div class="absolute top-2 left-3 text-[11px] font-mono text-slate-400">Відгук БпЛА на порив вітру</div>
+            </div>
+
+            <input type="range" min="20" max="100" value="${pid}" oninput="updatePid(this.value)" class="w-full my-2" />
+            <div class="flex justify-between text-xs text-slate-500 font-medium">
+              <span>20% (М'яко)</span>
+              <span class="text-emerald-600 font-bold">60–80% (Норма)</span>
+              <span>100% (Жорстко)</span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold ${pidColor}">${pidStatus}</p>
+          </div>
+
+          <!-- 3. ПЕРЕДПОЛЬОТНИЙ ЧЕК-ЛИСТ -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3">
+            <h3 class="text-base font-extrabold text-slate-900">3. Передпольотний чек-лист інженера</h3>
+            <div class="space-y-2.5">
+              ${checks.map((text, idx) => `
+                <label onclick="toggleChecklist(${idx})" class="flex items-center gap-3 p-3.5 rounded-2xl border cursor-pointer transition ${state.setup.checklist[idx] ? 'bg-sky-50 border-[#0056b3]' : 'bg-slate-50 border-slate-200'}">
+                  <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 font-bold text-sm ${state.setup.checklist[idx] ? 'bg-[#0056b3] text-white' : 'bg-white border-2 border-slate-300'}">
+                    ${state.setup.checklist[idx] ? '✓' : ''}
+                  </div>
+                  <span class="text-sm font-medium text-slate-800">${text}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+
+          <button onclick="completeStage2()" class="w-full py-4 rounded-2xl bg-[#0056b3] hover:bg-blue-700 active:scale-[0.99] text-white font-extrabold text-base sm:text-lg shadow-lg transition">
+            Завершити перевірку та перейти до карти →
+          </button>
+        </div>
+      `;
+    }
+
+    function calibrateSensor(type) {
+      if (type === "compass") state.setup.compassCalibrated = true;
+      if (type === "accel") state.setup.accelCalibrated = true;
+      showToast("Датчик успішно відкалібровано!", "🧭", "success");
+      render();
+    }
+
+    function updatePid(val) {
+      state.setup.pidGain = parseInt(val, 10);
+      render();
+    }
+
+    function toggleChecklist(idx) {
+      state.setup.checklist[idx] = !state.setup.checklist[idx];
+      render();
+    }
+
+    function initPidCanvas() {
+      const canvas = document.getElementById("pid-canvas");
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      const ctx = canvas.getContext("2d");
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const midY = canvas.height / 2 + 6;
+
+      // Цільова лінія горизонту
+      ctx.strokeStyle = "#38bdf8";
+      ctx.setLineDash([5, 5]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(10, midY);
+      ctx.lineTo(canvas.width - 10, midY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Крива відгуку залежно від pidGain
+      const pid = state.setup.pidGain;
+      ctx.strokeStyle = (pid >= 55 && pid <= 82) ? "#22c55e" : (pid > 82 ? "#f43f5e" : "#f59e0b");
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+
+      for (let x = 10; x < canvas.width - 10; x += 2) {
+        const t = (x - 10) / (canvas.width - 20);
+        let yOffset = 0;
+        if (pid < 55) {
+          // Повільне затухання
+          yOffset = -34 * Math.exp(-2.2 * t) * Math.cos(4 * t);
+        } else if (pid <= 82) {
+          // Ідеальна стабілізація
+          yOffset = -34 * Math.exp(-7.5 * t) * Math.cos(10 * t);
+        } else {
+          // Високочастотні коливання (перерегулювання)
+          yOffset = -28 * Math.exp(-1.1 * t) * Math.cos(38 * t);
+        }
+        if (x === 10) ctx.moveTo(x, midY + yOffset);
+        else ctx.lineTo(x, midY + yOffset);
+      }
+      ctx.stroke();
+    }
+
+    function completeStage2() {
+      if (!state.setup.compassCalibrated || !state.setup.accelCalibrated) {
+        showToast("Спочатку відкалібруйте обидва датчики (компас та акселерометр)!", "🧭", "error");
+        return;
+      }
+      if (!state.setup.checklist.every(Boolean)) {
+        showToast("Позначте всі пункти передпольотного чек-листа безпеки!", "📋", "warn");
+        return;
+      }
+
+      const pidOk = state.setup.pidGain >= 55 && state.setup.pidGain <= 82;
+      if (!pidOk) {
+        showToast("Підлаштуйте повзунок ПІД-регулятора у зелену зону (60–80%), щоб уникнути розгойдування!", "🎛️", "warn");
+        return;
+      }
+
+      state.scores.pilot += 35;
+      showToast("Автопілот налаштовано ідеально!", "✅", "success");
+      state.stage = 3;
+      render();
+    }
+
+    // -------------------------------------------------------------------------
+    // ЕТАП 3: ПЛАНУВАННЯ МІСІЇ НА КАРТІ
+    // -------------------------------------------------------------------------
+    function renderStage3() {
+      const m = state.mission;
+      const wps = state.plan.waypoints;
+      const altOk = state.plan.altitude >= m.targetAltMin && state.plan.altitude <= m.targetAltMax;
+
+      return `
+        <div class="space-y-4 pb-8">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0056b3]">Етап 3 • Аеронавігація та картографія</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Планування маршруту місії</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Торкніться карти, щоб поставити <b>3–4 маршрутні точки</b> над зоною обстеження. Увага: <b>обходьте заборонену зону (червоне коло)</b>!
+            </p>
+          </div>
+
+          <!-- ІНТЕРАКТИВНА КАРТА РАЙОНУ -->
+          <div class="bg-white rounded-3xl p-3 sm:p-4 shadow-sm border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between gap-2 px-1">
+              <span class="text-xs sm:text-sm font-semibold text-slate-600">📍 Точок на маршруті: <b class="text-slate-900">${wps.length} / 4</b></span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="undoLastWaypoint()" ${wps.length === 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${wps.length === 0 ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100 active:scale-95'}">
+                  ↩️ Скасувати останню
+                </button>
+                <button type="button" onclick="clearWaypoints()" ${wps.length === 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${wps.length === 0 ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100 active:scale-95'}">
+                  🗑️ Очистити
+                </button>
+              </div>
+            </div>
+
+            <div id="mission-map" onclick="handleMapClick(event)" class="relative w-full aspect-[16/11] sm:aspect-[16/9] rounded-2xl overflow-hidden cursor-crosshair border-2 border-slate-300 bg-emerald-900">
+              <!-- Векторний ландшафт (ліс / поля / річка) -->
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                <rect width="100" height="100" fill="${m.id === 'agro_delivery' ? '#3f6212' : '#14532d'}"/>
+                <!-- Сітка координат -->
+                <g stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.3">
+                  <line x1="20" y1="0" x2="20" y2="100"/><line x1="40" y1="0" x2="40" y2="100"/>
+                  <line x1="60" y1="0" x2="60" y2="100"/><line x1="80" y1="0" x2="80" y2="100"/>
+                  <line x1="0" y1="25" x2="100" y2="25"/><line x1="0" y1="50" x2="100" y2="50"/><line x1="0" y1="75" x2="100" y2="75"/>
+                </g>
+                <!-- Річка або дорога -->
+                <path d="M0,85 Q35,70 55,45 T100,15" fill="none" stroke="#0284c7" stroke-width="2.5" opacity="0.65"/>
+
+                <!-- Зони інтересу (орієнтовні квадрати пошуку) -->
+                ${m.hotspots.map(h => `
+                  <circle cx="${h.x}" cy="${h.y}" r="8" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="0.6" stroke-dasharray="1.5 1"/>
+                `).join("")}
+
+                <!-- ЗАБОРОНЕНА ЗОНА (NO-FLY ZONE) -->
+                <circle cx="${m.noFlyZone.x}" cy="${m.noFlyZone.y}" r="${m.noFlyZone.r}" fill="#ef4444" fill-opacity="0.32" stroke="#ef4444" stroke-width="1" stroke-dasharray="2 1"/>
+
+                <!-- ЛІНІЯ МАРШРУТУ -->
+                ${renderRoutePolyline()}
+              </svg>
+
+              <!-- Підпис забороненої зони -->
+              <div style="left: ${m.noFlyZone.x}%; top: ${m.noFlyZone.y}%;" class="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none text-center">
+                <div class="bg-rose-600/90 text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full shadow whitespace-nowrap">
+                  ⛔ ${m.noFlyZone.label}
+                </div>
+              </div>
+
+              <!-- БАЗА СТАРТУ / ПОСАДКИ (HOME) -->
+              <div style="left: 12%; top: 82%;" class="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none flex flex-col items-center">
+                <div class="w-7 h-7 rounded-full bg-amber-400 border-2 border-slate-900 text-slate-950 font-extrabold text-xs flex items-center justify-center shadow-lg">H</div>
+                <span class="text-[10px] font-bold text-white bg-slate-900/75 px-1.5 rounded mt-0.5">Старт</span>
+              </div>
+
+              <!-- МАРШРУТНІ ТОЧКИ ГРАВЦЯ -->
+              ${wps.map((wp, i) => `
+                <div style="left: ${wp.x}%; top: ${wp.y}%;" class="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+                  <div class="w-6 h-6 rounded-full bg-[#0056b3] border-2 border-white text-white font-bold text-xs flex items-center justify-center shadow">
+                    ${i + 1}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="text-xs text-slate-500 flex items-center gap-2">
+              <span class="inline-block w-3 h-3 rounded-full bg-amber-400/50 border border-amber-400"></span>
+              <span>Жовті сектори — орієнтовні ділянки пошуку для замовника.</span>
+            </div>
+          </div>
+
+          <!-- ПАРАМЕТРИ ПОЛЬОТУ -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1">
+                <span>Висота польоту (AGL):</span>
+                <span class="font-mono ${altOk ? 'text-emerald-600' : 'text-amber-600'}">${state.plan.altitude} м</span>
+              </div>
+              <input type="range" min="30" max="160" step="5" value="${state.plan.altitude}" oninput="updatePlan('altitude', this.value)" class="w-full"/>
+              <div class="text-xs text-slate-500 mt-1">Рекомендовано для сенсора: <b>${m.targetAltMin}–${m.targetAltMax} м</b></div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1">
+                <span>Крейсерська швидкість:</span>
+                <span class="font-mono text-[#0056b3]">${state.plan.speed} м/с</span>
+              </div>
+              <input type="range" min="6" max="18" step="1" value="${state.plan.speed}" oninput="updatePlan('speed', this.value)" class="w-full"/>
+              <div class="text-xs text-slate-500 mt-1">Зустрічний вітер: <b>${m.windDir}</b></div>
+            </div>
+          </div>
+
+          <button onclick="completeStage3()" class="w-full py-4 rounded-2xl bg-[#0056b3] hover:bg-blue-700 active:scale-[0.99] text-white font-extrabold text-base sm:text-lg shadow-lg transition">
+            Затвердити польотне завдання →
+          </button>
+        </div>
+      `;
+    }
+
+    function renderRoutePolyline() {
+      const wps = state.plan.waypoints;
+      if (wps.length === 0) return "";
+      const pts = [{ x: 12, y: 82 }, ...wps, { x: 12, y: 82 }];
+      const str = pts.map(p => `${p.x},${p.y}`).join(" ");
+      return `<polyline points="${str}" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="2 1"/>`;
+    }
+
+    function handleMapClick(e) {
+      if (state.plan.waypoints.length >= 4) {
+        showToast("Максимум 4 маршрутні точки. Натисніть «Очистити точки», щоб змінити маршрут.", "📍", "info");
+        return;
+      }
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+      const y = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+      state.plan.waypoints.push({ x, y });
+      render();
+    }
+
+    function clearWaypoints() {
+      state.plan.waypoints = [];
+      showToast("Маршрутні точки очищено.", "🗑️", "info");
+      render();
+    }
+
+    function undoLastWaypoint() {
+      if (state.plan.waypoints.length > 0) {
+        state.plan.waypoints.pop();
+        render();
+      }
+    }
+
+    function updatePlan(field, val) {
+      state.plan[field] = parseInt(val, 10);
+      render();
+    }
+
+    // Перевірка перетину відрізка з колом забороненої зони
+    function lineIntersectsNoFly() {
+      const nfz = state.mission.noFlyZone;
+      const pts = [{ x: 12, y: 82 }, ...state.plan.waypoints, { x: 12, y: 82 }];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const A = pts[i], B = pts[i + 1];
+        const dx = B.x - A.x, dy = B.y - A.y;
+        const len2 = dx * dx + dy * dy;
+        let t = len2 === 0 ? 0 : ((nfz.x - A.x) * dx + (nfz.y - A.y) * dy) / len2;
+        t = Math.max(0, Math.min(1, t));
+        const closestX = A.x + t * dx;
+        const closestY = A.y + t * dy;
+        const dist = Math.hypot(nfz.x - closestX, nfz.y - closestY);
+        if (dist < nfz.r - 1.5) return true;
+      }
+      return false;
+    }
+
+    function completeStage3() {
+      if (state.plan.waypoints.length < 2) {
+        showToast("Поставте на карті щонайменше 2–3 маршрутні точки для обстеження території!", "🗺️", "warn");
+        return;
+      }
+      if (lineIntersectsNoFly()) {
+        showToast(`Маршрут проходить через заборонену зону (${state.mission.noFlyZone.label})! Очистіть точки та прокладіть безпечний обхід.`, "⛔", "error");
+        return;
+      }
+      const m = state.mission;
+      if (state.plan.altitude < m.targetAltMin || state.plan.altitude > m.targetAltMax) {
+        showToast(`Висота ${state.plan.altitude} м не оптимальна. Встановіть висоту в межах ${m.targetAltMin}–${m.targetAltMax} м для якісної зйомки.`, "📏", "warn");
+        return;
+      }
+
+      state.scores.pilot += 30;
+      showToast("Маршрут відповідає правилам використання повітряного простору!", "✅", "success");
+      state.stage = 4;
+      render();
+    }
+
+    // -------------------------------------------------------------------------
+    // ЕТАП 4: ПРОГРАМУВАННЯ АВТОНОМІЇ
+    // -------------------------------------------------------------------------
+    function renderStage4() {
+      return `
+        <div class="space-y-4 pb-8">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0056b3]">Етап 4 • Алгоритми робототехніки</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Програмування автономії БпЛА</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Складіть логіку поведінки бортового комп'ютера за правилом <b>«ЯКЩО (умова) → ТО (дія)»</b> для автономного виконання місії.
+            </p>
+          </div>
+
+          <!-- БЛОК 1: НИЗЬКИЙ ЗАРЯД -->
+          <div class="bg-slate-900 text-white rounded-3xl p-4 sm:p-5 shadow-md space-y-3">
+            <div class="flex items-center gap-2 text-xs font-mono text-amber-400">
+              <span>// ПРАВИЛО БЕЗПЕКИ ЕНЕРГОЖИВЛЕННЯ</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-sky-950 border border-sky-700 font-mono text-sm">
+              <span class="text-sky-400 font-bold">ЯКЩО</span> заряд_батареї &lt; 20%
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${renderLogicOption("lowBatAction", "rth", "ТО: Повернутися на базу (RTH)")}
+              ${renderLogicOption("lowBatAction", "hover", "ТО: Зависнути на місці")}
+              ${renderLogicOption("lowBatAction", "ignore", "ТО: Продовжувати маршрут")}
+            </div>
+          </div>
+
+          <!-- БЛОК 2: ВИЯВЛЕННЯ ЦІЛІ -->
+          <div class="bg-slate-900 text-white rounded-3xl p-4 sm:p-5 shadow-md space-y-3">
+            <div class="flex items-center gap-2 text-xs font-mono text-emerald-400">
+              <span>// ПРАВИЛО ВИКОНАННЯ ЗАВДАННЯ</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-emerald-950 border border-emerald-700 font-mono text-sm">
+              <span class="text-emerald-400 font-bold">ЯКЩО</span> сенсор_виявив_об'єкт == TRUE
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${renderLogicOption("targetAction", "hover_photo", "ТО: Зависнути, зробити знімок і геомітку")}
+              ${renderLogicOption("targetAction", "rth", "ТО: Негайно перервати політ")}
+              ${renderLogicOption("targetAction", "pass", "ТО: Пролетіти без фіксації")}
+            </div>
+          </div>
+
+          <!-- БЛОК 3: ВТРАТА СИГНАЛУ ЗВ'ЯЗКУ -->
+          <div class="bg-slate-900 text-white rounded-3xl p-4 sm:p-5 shadow-md space-y-3">
+            <div class="flex items-center gap-2 text-xs font-mono text-purple-400">
+              <span>// ПРАВИЛО ЗВ'ЯЗКУ (FAILSAFE)</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-purple-950 border border-purple-700 font-mono text-sm">
+              <span class="text-purple-400 font-bold">ЯКЩО</span> втрачено_зв'язок_зі_станцією &gt; 5 с
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${renderLogicOption("windAction", "stabilize", "ТО: Автономно виконати маршрут і RTH")}
+              ${renderLogicOption("windAction", "motors_off", "ТО: Вимкнути двигуни в повітрі")}
+              ${renderLogicOption("windAction", "random", "ТО: Летіти у випадковому напрямку")}
+            </div>
+          </div>
+
+          <button onclick="completeStage4()" class="w-full py-4 rounded-2xl bg-[#0056b3] hover:bg-blue-700 active:scale-[0.99] text-white font-extrabold text-base sm:text-lg shadow-lg transition">
+            Завантажити програму в автопілот →
+          </button>
+        </div>
+      `;
+    }
+
+    function renderLogicOption(key, val, label) {
+      const active = state.autonomy[key] === val;
+      return `
+        <button onclick="setAutonomy('${key}', '${val}')" class="p-3 rounded-2xl text-left text-xs sm:text-sm font-semibold border-2 transition ${active ? 'bg-amber-400 text-slate-950 border-amber-300 shadow' : 'bg-slate-800 text-slate-200 border-slate-700 hover:border-slate-500'}">
+          ${label}
+        </button>
+      `;
+    }
+
+    function setAutonomy(key, val) {
+      state.autonomy[key] = val;
+      render();
+    }
+
+    function completeStage4() {
+      if (state.autonomy.lowBatAction !== "rth") {
+        showToast("Небезпечна логіка! При заряді < 20% дрон має автоматично повертатися на базу (RTH), інакше він розрядиться і впаде.", "🔋", "error");
+        return;
+      }
+      if (state.autonomy.targetAction !== "hover_photo") {
+        showToast("Якщо дрон не зробить знімок та геомітку при виявленні об'єкта, замовник не отримає даних!", "📸", "warn");
+        return;
+      }
+      if (state.autonomy.windAction !== "stabilize") {
+        showToast("Помилка в алгоритмі Failsafe! Перевірте дію при втраті зв'язку зі станцією.", "📡", "error");
+        return;
+      }
+
+      state.scores.programmer = 100;
+      showToast("Код успішно скомпільовано та завантажено в автопілот!", "💻", "success");
+      state.stage = 5;
+      render();
+    }
+
+    // -------------------------------------------------------------------------
+    // ЕТАП 5: ПОЛІТ (НАЗЕМНА СТАНЦІЯ КЕРУВАННЯ)
+    // -------------------------------------------------------------------------
+    function renderStage5() {
+      const f = state.flight;
+      const m = state.mission;
+
+      // Позиція дрона вздовж маршруту
+      const pos = getDronePositionOnRoute(f.progress);
+
+      return `
+        <div class="space-y-4 pb-8">
+          <div class="bg-[#0a2540] text-white rounded-3xl p-4 sm:p-5 shadow-md border border-slate-700">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <span class="text-xs font-mono text-emerald-400 uppercase">● НАЗЕМНА СТАНЦІЯ КЕРУВАННЯ (GCS)</span>
+                <h2 class="text-lg sm:text-xl font-extrabold">Виконання польотної місії</h2>
+              </div>
+              <div class="text-right font-mono">
+                <div class="text-xs text-slate-400">Прогрес</div>
+                <div class="text-lg font-bold text-sky-300">${Math.round(f.progress)}%</div>
+              </div>
+            </div>
+
+            <!-- ТЕЛЕМЕТРІЯ ТА АВІАГОРИЗОНТ -->
+            <div class="grid grid-cols-12 gap-3 items-center bg-slate-900/90 p-3 rounded-2xl border border-slate-800">
+              <!-- Авіагоризонт -->
+              <div class="col-span-4 sm:col-span-3 flex flex-col items-center">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-slate-500 relative bg-sky-500 shadow-inner">
+                  <div style="transform: rotate(${f.eventTriggered && !f.eventResolved ? '18deg' : '0deg'});" class="w-full h-full transition-transform duration-300">
+                    <div class="w-full h-1/2 bg-sky-500"></div>
+                    <div class="w-full h-1/2 bg-amber-900 border-t-2 border-white"></div>
+                  </div>
+                  <!-- Приціл літака -->
+                  <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div class="w-10 h-0.5 bg-amber-300"></div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono text-slate-400 mt-1">АВІАГОРИЗОНТ</span>
+              </div>
+
+              <!-- Показники -->
+              <div class="col-span-8 sm:col-span-9 grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono">
+                <div class="bg-slate-800/80 p-2 rounded-xl">
+                  <div class="text-[10px] text-slate-400">ВИСОТА</div>
+                  <div class="text-sm sm:text-base font-bold text-emerald-400">${f.running || f.completed ? state.plan.altitude : 0} м</div>
+                </div>
+                <div class="bg-slate-800/80 p-2 rounded-xl">
+                  <div class="text-[10px] text-slate-400">ШВИДКІСТЬ</div>
+                  <div class="text-sm sm:text-base font-bold text-sky-300">${f.running ? state.plan.speed : 0} м/с</div>
+                </div>
+                <div class="bg-slate-800/80 p-2 rounded-xl">
+                  <div class="text-[10px] text-slate-400">ЗАРЯД АКБ</div>
+                  <div class="text-sm sm:text-base font-bold ${f.batteryLeft < 30 ? 'text-rose-400' : 'text-amber-300'}">${Math.round(f.batteryLeft)}%</div>
+                </div>
+                <div class="bg-slate-800/80 p-2 rounded-xl">
+                  <div class="text-[10px] text-slate-400">GNSS / ЗВ'ЯЗОК</div>
+                  <div class="text-sm sm:text-base font-bold text-emerald-400">${f.eventTriggered && !f.eventResolved ? 'ПОРИВ!' : '18 SAT'}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- КАРТА ПОЛЬОТУ В РЕАЛЬНОМУ ЧАСІ -->
+            <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-2 border-slate-700 mt-3 bg-emerald-950">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                <rect width="100" height="100" fill="${m.id === 'agro_delivery' ? '#365314' : '#064e3b'}"/>
+                <circle cx="${m.noFlyZone.x}" cy="${m.noFlyZone.y}" r="${m.noFlyZone.r}" fill="#ef4444" fill-opacity="0.3" stroke="#ef4444" stroke-width="0.8"/>
+                ${renderRoutePolyline()}
+              </svg>
+
+              <!-- Точка бази -->
+              <div style="left: 12%; top: 82%;" class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center">H</div>
+
+              <!-- Іконка БпЛА в русі -->
+              <div style="left: ${pos.x}%; top: ${pos.y}%;" class="absolute -translate-x-1/2 -translate-y-1/2 transition-all duration-150">
+                <div class="relative flex items-center justify-center">
+                  ${f.running ? '<div class="absolute w-9 h-9 rounded-full bg-sky-400/40 animate-pulse-ring"></div>' : ''}
+                  <div class="w-8 h-8 rounded-full bg-[#0056b3] border-2 border-white flex items-center justify-center text-white text-sm shadow-lg">
+                    🚁
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ПОЗАШТАТНА СИТУАЦІЯ ПІД ЧАС ПОЛЬОТУ -->
+          ${f.eventTriggered && !f.eventResolved ? `
+            <div class="bg-amber-50 border-2 border-amber-500 rounded-3xl p-4 sm:p-5 shadow-lg space-y-3 animate-bounce-once">
+              <div class="flex items-center gap-2.5 text-amber-800 font-extrabold text-base sm:text-lg">
+                <span class="text-2xl">🌪️</span>
+                <span>УВАГА! Позаштатна ситуація в польоті!</span>
+              </div>
+              <p class="text-sm text-slate-800 leading-relaxed">
+                Зафіксовано різкий <b>порив бокового вітру до 14 м/с</b> та короткочасну втрату 4 супутників GNSS. Крен апарата зріс до 18°. Оберіть правильну дію оператора:
+              </p>
+              <div class="grid grid-cols-1 gap-2">
+                <button onclick="resolveFlightEvent('hold')" class="p-3.5 rounded-2xl bg-[#0056b3] hover:bg-blue-700 text-white font-bold text-sm text-left shadow">
+                  1. Перевести в режим утримання позиції (Loiter), стабілізувати та продовжити місію
+                </button>
+                <button onclick="resolveFlightEvent('max')" class="p-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-sm text-left">
+                  2. Збільшити швидкість до максимуму та різко знизити висоту до 10 м
+                </button>
+                <button onclick="resolveFlightEvent('disarm')" class="p-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-sm text-left">
+                  3. Вимкнути стабілізацію та перейти в повністю ручний режим Acro
+                </button>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- КНОПКИ КЕРУВАННЯ ПОЛЬОТОМ -->
+          ${!f.running && !f.completed ? `
+            <button onclick="startFlightSimulation()" class="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-extrabold text-base sm:text-lg shadow-lg transition flex items-center justify-center gap-2">
+              <span>🛫 Запустити БпЛА на виконання місії</span>
+            </button>
+          ` : ''}
+
+          ${f.completed ? `
+            <div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-4 text-emerald-900 text-sm font-medium">
+              ✅ Політ успішно завершено! Апарат повернувся на точку старту, зібрані знімки та телеметрія збережені на флеш-накопичувач.
+            </div>
+            <button onclick="goToStage6()" class="w-full py-4 rounded-2xl bg-[#0056b3] hover:bg-blue-700 text-white font-extrabold text-base sm:text-lg shadow-lg transition">
+              Перейти до обробки зібраних даних →
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function getDronePositionOnRoute(progress) {
+      const pts = [{ x: 12, y: 82 }, ...state.plan.waypoints, { x: 12, y: 82 }];
+      if (progress <= 0) return pts[0];
+      if (progress >= 100) return pts[pts.length - 1];
+
+      const totalSegments = pts.length - 1;
+      const scaled = (progress / 100) * totalSegments;
+      const segIdx = Math.min(totalSegments - 1, Math.floor(scaled));
+      const localT = scaled - segIdx;
+
+      const A = pts[segIdx];
+      const B = pts[segIdx + 1];
+      return {
+        x: A.x + (B.x - A.x) * localT,
+        y: A.y + (B.y - A.y) * localT
+      };
+    }
+
+    function startFlightSimulation() {
+      state.flight.running = true;
+      render();
+
+      state.flight.timerId = setInterval(() => {
+        if (state.flight.eventTriggered && !state.flight.eventResolved) {
+          return; // Чекаємо рішення гравця
+        }
+
+        state.flight.progress += 2.5;
+        state.flight.batteryLeft = Math.max(24, state.flight.batteryLeft - 1.1);
+
+        // На 48% маршруту виникає позаштатна ситуація
+        if (state.flight.progress >= 48 && !state.flight.eventTriggered) {
+          state.flight.eventTriggered = true;
+          render();
+          return;
+        }
+
+        if (state.flight.progress >= 100) {
+          state.flight.progress = 100;
+          state.flight.running = false;
+          state.flight.completed = true;
+          clearInterval(state.flight.timerId);
+        }
+        render();
+      }, 140);
+    }
+
+    function resolveFlightEvent(choice) {
+      state.flight.eventResolved = true;
+      if (choice === "hold") {
+        state.flight.eventChoiceCorrect = true;
+        state.scores.pilot += 35;
+        showToast("Грамотне рішення! Режим Loiter утримав позицію за даними барометра та IMU, політ триває.", "🛡️", "success");
+      } else {
+        state.flight.eventChoiceCorrect = false;
+        state.scores.pilot += 15;
+        state.flight.batteryLeft -= 12;
+        showToast("Ризикований маневр витратив додатковий заряд, але автопілот вирівняв апарат. Місія триває.", "⚠️", "warn");
+      }
+      render();
+    }
+
+    function goToStage6() {
+      state.stage = 6;
+      render();
+    }
+
+    // -------------------------------------------------------------------------
+    // ЕТАП 6: ОБРОБКА ДАНИХ ТА ГІС-АНАЛІЗ
+    // -------------------------------------------------------------------------
+    function renderStage6() {
+      const m = state.mission;
+      const selected = state.analysis.selectedHotspots;
+
+      return `
+        <div class="space-y-4 pb-8">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0056b3]">Етап 6 • ГІС та штучний інтелект</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Аналіз знімків та картографування</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Вивчіть ортофотоплан із тепловізійними/спектральними аномаліями. Позначте на карті <b>3 реальні осередки проблеми</b>, оминаючи хибні теплові сліди!
+            </p>
+          </div>
+
+          <!-- ІНТЕРАКТИВНИЙ СПЕКТРАЛЬНИЙ ЗНІМОК -->
+          <div class="bg-slate-900 text-white rounded-3xl p-3 sm:p-4 shadow-md space-y-3">
+            <div class="flex items-center justify-between gap-2 text-xs font-mono px-1">
+              <span class="text-amber-300">РЕЖИМ: СПЕКТРАЛЬНИЙ / ТЕПЛОВІЗОР</span>
+              <div class="flex items-center gap-2">
+                <span>Виділено: <b>${selected.length} / 3</b></span>
+                <button type="button" onclick="clearAnalysisMarks()" class="px-2.5 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-600 text-white font-sans font-bold text-xs transition">
+                  🗑️ Очистити
+                </button>
+              </div>
+            </div>
+
+            <div class="relative w-full aspect-[16/11] sm:aspect-[16/9] rounded-2xl overflow-hidden border-2 border-slate-700 bg-[#0f172a]">
+              <!-- Фон карти -->
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                <rect width="100" height="100" fill="#1e1b4b"/>
+                <path d="M0,85 Q35,70 55,45 T100,15" fill="none" stroke="#312e81" stroke-width="4"/>
+                <!-- Координатна сітка ГІС -->
+                <g stroke="#6366f1" stroke-opacity="0.2" stroke-width="0.3">
+                  <line x1="25" y1="0" x2="25" y2="100"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="75" y1="0" x2="75" y2="100"/>
+                  <line x1="0" y1="33" x2="100" y2="33"/><line x1="0" y1="66" x2="100" y2="66"/>
+                </g>
+              </svg>
+
+              <!-- 3 РЕАЛЬНІ ОСЕЕРЕДКИ -->
+              ${m.hotspots.map(h => {
+                const isSel = selected.includes(h.id);
+                return `
+                  <button onclick="toggleHotspot(${h.id})" style="left: ${h.x}%; top: ${h.y}%;" class="absolute -translate-x-1/2 -translate-y-1/2 group focus:outline-none">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center transition ${isSel ? 'ring-4 ring-emerald-400 bg-rose-500/40' : 'bg-amber-500/25 hover:bg-amber-500/40'}">
+                      <div class="w-5 h-5 rounded-full bg-gradient-to-tr from-rose-600 via-amber-400 to-yellow-200 animate-pulse shadow-lg"></div>
+                    </div>
+                    ${state.analysis.aiCompared ? `
+                      <span class="block mt-0.5 text-[10px] font-bold bg-emerald-600 text-white px-1.5 py-0.5 rounded shadow whitespace-nowrap">
+                        AI: 98% підтверджено
+                      </span>
+                    ` : ''}
+                  </button>
+                `;
+              }).join("")}
+
+              <!-- ХИБНА ЦІЛЬ (ПАСТКА ДЛЯ АНАЛІТИКА) -->
+              <button onclick="toggleFalsePositive()" style="left: ${m.falsePositive.x}%; top: ${m.falsePositive.y}%;" class="absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none">
+                <div class="w-11 h-11 rounded-full flex items-center justify-center transition ${state.analysis.falseSelected ? 'ring-4 ring-rose-500 bg-sky-500/30' : 'bg-sky-400/20 hover:bg-sky-400/30'}">
+                  <div class="w-4 h-4 rounded-full bg-sky-300/80"></div>
+                </div>
+                ${state.analysis.aiCompared ? `
+                  <span class="block mt-0.5 text-[10px] font-bold bg-slate-700 text-slate-200 px-1.5 py-0.5 rounded shadow whitespace-nowrap">
+                    AI: Фоновий об'єкт
+                  </span>
+                ` : ''}
+              </button>
+            </div>
+
+            <!-- СПИСОК ПОЗНАЧЕНИХ ОБ'ЄКТІВ -->
+            <div class="bg-slate-800/80 rounded-2xl p-3 text-xs space-y-1.5">
+              <div class="font-bold text-slate-300">Виявлені геомітки для звіту замовнику:</div>
+              ${selected.length === 0 && !state.analysis.falseSelected
+                ? `<div class="text-slate-400">Натисніть на яскраві теплові/спектральні плями на карті вище.</div>`
+                : selected.map(id => {
+                    const item = m.hotspots.find(x => x.id === id);
+                    return `<div class="text-emerald-300 font-medium">✓ Об'єкт #${id}: ${item.label}</div>`;
+                  }).join("")
+              }
+              ${state.analysis.falseSelected ? `<div class="text-rose-400 font-medium">⚠️ Позначено фоновий об'єкт: ${m.falsePositive.label}</div>` : ''}
+            </div>
+
+            <button onclick="runAiCompare()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+              <span>🤖 Звірити з нейромережею розпізнавання (AI)</span>
+            </button>
+          </div>
+
+          <button onclick="completeStage6()" class="w-full py-4 rounded-2xl bg-[#0056b3] hover:bg-blue-700 active:scale-[0.99] text-white font-extrabold text-base sm:text-lg shadow-lg transition">
+            Сформувати фінальний звіт місії →
+          </button>
+        </div>
+      `;
+    }
+
+    function toggleHotspot(id) {
+      const idx = state.analysis.selectedHotspots.indexOf(id);
+      if (idx >= 0) state.analysis.selectedHotspots.splice(idx, 1);
+      else state.analysis.selectedHotspots.push(id);
+      render();
+    }
+
+    function toggleFalsePositive() {
+      state.analysis.falseSelected = !state.analysis.falseSelected;
+      if (state.analysis.falseSelected) {
+        showToast(`Увага: це «${state.mission.falsePositive.label}». Сигнатура занадто слабка для реального осередку!`, "🔍", "warn");
+      }
+      render();
+    }
+
+    function runAiCompare() {
+      state.analysis.aiCompared = true;
+      showToast("Алгоритм комп'ютерного зору підсвітив ймовірність цілей на карті!", "🤖", "info");
+      render();
+    }
+
+    function clearAnalysisMarks() {
+      state.analysis.selectedHotspots = [];
+      state.analysis.falseSelected = false;
+      showToast("Усі позначки на знімку очищено.", "🗑️", "info");
+      render();
+    }
+
+    function completeStage6() {
+      const count = state.analysis.selectedHotspots.length;
+      if (count < 3) {
+        showToast(`Знайдено лише ${count} з 3 осередків! Уважно огляньте яскраві плями на карті.`, "🗺️", "warn");
+        return;
+      }
+
+      let pts = 90;
+      if (!state.analysis.falseSelected) pts += 10;
+      else pts -= 15;
+      state.scores.analyst = Math.max(60, Math.min(100, pts));
+
+      // Зберігаємо знеособлену статистику проходжень локально
+      try {
+        const stats = JSON.parse(localStorage.getItem("usfa_ars_stats") || '{"count":0,"totalScore":0}');
+        const avgNow = Math.round((state.scores.constructor + state.scores.pilot + state.scores.programmer + state.scores.analyst) / 4);
+        stats.count += 1;
+        stats.totalScore += avgNow;
+        localStorage.setItem("usfa_ars_stats", JSON.stringify(stats));
+      } catch (e) {}
+
+      state.stage = 7;
+      render();
+    }
+
+    // -------------------------------------------------------------------------
+    // ЕТАП 7: ФІНАЛЬНИЙ ЗВІТ ТА СЕРТИФІКАТ АБІТУРІЄНТА
+    // -------------------------------------------------------------------------
+    function renderStage7() {
+      const s = state.scores;
+      const totalAvg = Math.round((s.constructor + s.pilot + s.programmer + s.analyst) / 4);
+
+      // Визначення найсильнішої сторони абітурієнта
+      const profiles = [
+        {
+          key: "constructor",
+          score: s.constructor,
+          title: "Інженер-конструктор БпЛА",
+          desc: "Ви чудово відчуваєте баланс маси, тяги та енергії. В ОП «Авіаційні робототехнічні системи» вам особливо сподобаються проєктування планерів, 3D-моделювання та силові установки."
+        },
+        {
+          key: "pilot",
+          score: s.pilot,
+          title: "Пілот-оператор та навігатор АРС",
+          desc: "Ви впевнено приймаєте рішення у складних метеоумовах і бездоганно плануєте маршрути. Ваш коник — льотна експлуатація, аеронавігація та керування безпілотними комплексами."
+        },
+        {
+          key: "programmer",
+          score: s.programmer,
+          title: "Розробник автономних робототехнічних систем",
+          desc: "Ви мислите алгоритмами та знаєте, як навчити робот приймати рішення самостійно. Вам пасуватимуть програмування автопілотів, комп'ютерний зір та бортові ІТ-системи."
+        },
+        {
+          key: "analyst",
+          score: s.analyst,
+          title: "ГІС-аналітик та фахівець із цифрового картографування",
+          desc: "Ви вмієте перетворювати сирі дані з борту на точні карти та управлінські рішення. Ваш напрям — геоінформаційні системи, фотограмметрія та аналіз даних ШІ."
+        }
+      ];
+
+      profiles.sort((a, b) => b.score - a.score);
+      const best = profiles[0];
+
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(OPP_URL)}`;
+
+      return `
+        <div class="space-y-5 pb-10">
+          <!-- ВІТАЛЬНИЙ БЛОК З РЕЗУЛЬТАТАМИ -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase">Місію виконано на ${totalAvg}%</span>
+              <span class="text-xs font-mono text-slate-400">УДЛА • АРС-2026</span>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Ваш інженерний профіль</h2>
+
+            <!-- 4 ШКАЛИ КОМПЕТЕНЦІЙ -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${renderSkillBar("🛠️ Конструктор", s.constructor, "bg-sky-600")}
+              ${renderSkillBar("🎮 Пілот-оператор", s.pilot, "bg-emerald-600")}
+              ${renderSkillBar("💻 Програміст", s.programmer, "bg-indigo-600")}
+              ${renderSkillBar("🗺️ Аналітик даних", s.analyst, "bg-amber-500")}
+            </div>
+
+            <!-- РЕКОМЕНДОВАНИЙ НАХИЛ -->
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#0056b3]">Ваша сильна сторона в межах ОП:</div>
+              <div class="text-base sm:text-lg font-extrabold text-slate-900">${best.title}</div>
+              <p class="text-sm text-slate-700 leading-relaxed">${best.desc}</p>
+            </div>
+          </div>
+
+          <!-- СЕРТИФІКАТ АБІТУРІЄНТА -->
+          <div class="bg-gradient-to-br from-[#0a2540] via-[#0d3359] to-[#0056b3] text-white rounded-3xl p-5 sm:p-7 shadow-xl border-2 border-amber-400/70 relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-5">
+              <div class="space-y-2.5 text-center sm:text-left">
+                <div class="text-xs uppercase tracking-widest text-amber-300 font-bold">
+                  Українська державна льотна академія
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">СЕРТИФІКАТ АБІТУРІЄНТА</h3>
+                <p class="text-sm text-sky-100 leading-relaxed">
+                  Підтверджує, що власник успішно виконав інженерну місію та <b>пройшов перевірку готовності до навчання на фахівця з авіаційних робототехнічних систем</b>.
+                </p>
+                <div class="pt-1 flex flex-wrap justify-center sm:justify-start gap-2 text-xs font-mono text-sky-200">
+                  <span class="bg-white/10 px-2.5 py-1 rounded-lg">Рейтинг: ${totalAvg}/100</span>
+                  <span class="bg-white/10 px-2.5 py-1 rounded-lg">Профіль: ${best.title}</span>
+                </div>
+              </div>
+
+              <!-- QR-КОД НА СТОРІНКУ ОП -->
+              <div class="bg-white p-2.5 rounded-2xl shrink-0 text-center shadow-lg">
+                <img src="${qrUrl}" alt="QR-код ОП Авіаційні робототехнічні системи" onerror="this.src='https://placehold.co/140x140/ffffff/0a2540?text=USFA+ARS'" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-lg"/>
+                <div class="text-[10px] font-extrabold text-slate-900 mt-1.5 uppercase">Сторінка ОП УДЛА</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ЦІЛЬОВІ КНОПКИ ДІЇ -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="${OPP_URL}" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-5 rounded-2xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-slate-950 font-extrabold text-base text-center shadow-lg transition flex items-center justify-center gap-2">
+              <span>🎓 ЗАПИСАТИСЬ на підготовчі курси</span>
+            </a>
+
+            <button onclick="resetToHome()" class="w-full py-4 px-5 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 border-2 border-slate-300 font-bold text-base transition">
+              🔄 Пройти іншу місію
+            </button>
+          </div>
+
+          <div class="text-center text-xs text-slate-500 pt-1">
+            Кафедра інформаційних технологій та авіаційних робототехнічних систем УДЛА • м. Кропивницький
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSkillBar(label, score, colorClass) {
+      return `
+        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+          <div class="flex justify-between text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+            <span>${label}</span>
+            <span class="font-mono">${score}%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div style="width: ${score}%" class="h-full ${colorClass} rounded-full transition-all duration-500"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Ініціалізація при завантаженні сторінки
+    window.addEventListener("DOMContentLoaded", () => {
+      render();
+    });
+  </script>
+</body>
+</html>
